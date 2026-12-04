@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>桜月流 O-Getsu Ryū — The Living Art of the Japanese Sword, Brush & Breath</title>
+<meta name="description" content="Learn an authentic Japanese tradition of the sword, calligraphy and meditation online — from anywhere in the world. O-Getsu Ryū International.">
+<meta property="og:title" content="桜月流 O-Getsu Ryū — Online Seminar of Sword, Calligraphy & Meditation">
+<meta property="og:description" content="Study an authentic Japanese sword tradition online, in ten languages.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Shippori+Mincho:wght@500;700;800&family=Noto+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --washi:#f4efe3; --washi-2:#ece4d3; --ink:#15181f; --ink-2:#1d222c;
+  --sumi:#2b2b2b; --sakura:#d98ca0; --sakura-soft:#edc3cd; --sakura-pale:#f6e3e8;
+  --seal:#b23b32; --steel:#c7ccd4; --gold:#b89766; --line:#d9cfb9;
+  --serif:"Cormorant Garamond","Shippori Mincho",serif;
+  --mincho:"Shippori Mincho","Cormorant Garamond",serif;
+  --sans:"Noto Sans",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--ink);background:var(--washi);line-height:1.75;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--mincho);font-weight:700;line-height:1.3;letter-spacing:.01em}
+.wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+.serif{font-family:var(--serif)}
+a{color:inherit}
+
+/* ---------- Top bar ---------- */
+header{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(21,24,31,.82);backdrop-filter:blur(10px);border-bottom:1px solid rgba(184,151,102,.25)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:66px}
+.brand{display:flex;align-items:baseline;gap:10px;color:var(--washi);text-decoration:none}
+.brand .kanji{font-family:var(--mincho);font-size:1.5rem;font-weight:800;letter-spacing:.08em}
+.brand .romaji{font-family:var(--serif);font-size:.8rem;letter-spacing:.28em;color:var(--sakura-soft);text-transform:uppercase}
+.nav{display:flex;align-items:center;gap:26px}
+.nav a{color:var(--washi);opacity:.82;text-decoration:none;font-size:.86rem;letter-spacing:.04em}
+.nav a:hover{opacity:1;color:var(--sakura-soft)}
+.langsel{position:relative}
+.langsel select{appearance:none;background:transparent;border:1px solid rgba(199,204,212,.4);color:var(--washi);font-family:var(--sans);font-size:.82rem;padding:7px 30px 7px 12px;border-radius:2px;cursor:pointer;letter-spacing:.03em}
+.langsel select option{color:#15181f}
+.langsel::after{content:"▾";position:absolute;right:11px;top:50%;transform:translateY(-50%);color:var(--sakura-soft);pointer-events:none;font-size:.7rem}
+@media(max-width:860px){.nav .nlink{display:none}}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--washi);
+  background:radial-gradient(130% 90% at 50% 0%,#232834 0%,#171b23 55%,#0f1218 100%);overflow:hidden}
+.enso{position:absolute;top:50%;left:50%;width:min(66vmin,620px);height:min(66vmin,620px);transform:translate(-50%,-50%);
+  border:2.5px solid rgba(217,140,160,.22);border-radius:50%;
+  border-top-color:rgba(217,140,160,.05);border-right-color:rgba(184,151,102,.28);
+  mask:conic-gradient(from 210deg,#000 0deg,#000 320deg,transparent 350deg)}
+.katana{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) rotate(38deg);opacity:.5;pointer-events:none}
+.hero-inner{position:relative;z-index:3;padding:120px 20px 90px;max-width:900px}
+.kicker{font-family:var(--serif);font-size:.98rem;letter-spacing:.42em;text-transform:uppercase;color:var(--sakura-soft);margin-bottom:26px}
+.hero h1{font-size:clamp(2.6rem,7vw,5.3rem);letter-spacing:.14em;margin-bottom:10px;text-shadow:0 2px 30px rgba(0,0,0,.4)}
+.hero .romaji-big{font-family:var(--serif);font-size:clamp(1rem,2.2vw,1.5rem);letter-spacing:.46em;text-transform:uppercase;color:var(--steel);margin-bottom:34px}
+.tagline{font-family:var(--serif);font-style:italic;font-size:clamp(1.25rem,2.8vw,1.9rem);color:var(--washi);max-width:720px;margin:0 auto 18px;line-height:1.5}
+.herosub{font-size:1rem;color:rgba(244,239,227,.82);max-width:560px;margin:0 auto 42px}
+.cta-row{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-block;padding:15px 34px;font-size:.95rem;letter-spacing:.06em;text-decoration:none;border-radius:2px;transition:.25s;font-family:var(--sans);font-weight:600;cursor:pointer}
+.btn-primary{background:var(--seal);color:#fff;box-shadow:0 10px 30px rgba(178,59,50,.35)}
+.btn-primary:hover{background:#9c2f27;transform:translateY(-2px)}
+.btn-ghost{border:1px solid rgba(217,140,160,.6);color:var(--sakura-soft)}
+.btn-ghost:hover{background:rgba(217,140,160,.12);border-color:var(--sakura-soft)}
+.scroll-cue{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);z-index:3;color:rgba(244,239,227,.5);font-family:var(--serif);letter-spacing:.3em;font-size:.72rem;writing-mode:vertical-rl}
+
+/* petals */
+.petal{position:absolute;top:-6%;width:16px;height:16px;background:linear-gradient(135deg,var(--sakura-soft),var(--sakura));border-radius:12px 1px 12px 1px;opacity:.85;z-index:2;animation:fall linear infinite}
+@keyframes fall{0%{transform:translateY(-10vh) rotate(0deg);opacity:0}10%{opacity:.9}100%{transform:translateY(112vh) translateX(40px) rotate(420deg);opacity:.15}}
+
+/* ---------- Sections ---------- */
+section{position:relative}
+.band{padding:100px 0}
+.center{text-align:center}
+.eyebrow{font-family:var(--serif);letter-spacing:.34em;text-transform:uppercase;color:var(--seal);font-size:.82rem;margin-bottom:16px}
+.band h2{font-size:clamp(1.8rem,4vw,2.8rem);margin-bottom:22px}
+.lead{font-size:1.08rem;color:#514c42;max-width:680px;margin:0 auto}
+.rule{width:54px;height:2px;background:var(--sakura);margin:0 auto 30px;position:relative}
+.rule::before,.rule::after{content:"";position:absolute;top:50%;width:7px;height:7px;background:var(--sakura);border-radius:50%;transform:translateY(-50%)}
+.rule::before{left:-16px}.rule::after{right:-16px}
+
+/* pillars */
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:62px}
+.pillar{background:#fff;border:1px solid var(--line);border-radius:4px;padding:44px 30px;text-align:center;transition:.3s}
+.pillar:hover{transform:translateY(-6px);box-shadow:0 18px 44px rgba(43,43,43,.1)}
+.pillar .big{font-family:var(--mincho);font-size:3.2rem;color:var(--seal);line-height:1;margin-bottom:18px}
+.pillar h3{font-size:1.3rem;margin-bottom:12px}
+.pillar p{color:#5c564b;font-size:.95rem}
+@media(max-width:780px){.pillars{grid-template-columns:1fr;gap:20px}}
+
+/* included (dark) */
+.dark{background:var(--ink);color:var(--washi)}
+.dark .lead{color:rgba(244,239,227,.78)}
+.dark .eyebrow{color:var(--sakura-soft)}
+.incl{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:60px}
+.incl-card{border:1px solid rgba(184,151,102,.3);border-radius:4px;padding:40px 28px;text-align:center;background:rgba(255,255,255,.02)}
+.incl-card .num{font-family:var(--serif);font-size:3rem;color:var(--gold);line-height:1;margin-bottom:14px}
+.incl-card p{color:rgba(244,239,227,.86);font-size:.98rem}
+@media(max-width:780px){.incl{grid-template-columns:1fr}}
+
+/* membership */
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:60px;align-items:stretch}
+.tier{background:#fff;border:1px solid var(--line);border-radius:6px;padding:42px 30px;display:flex;flex-direction:column;text-align:center;position:relative;transition:.3s}
+.tier:hover{transform:translateY(-6px);box-shadow:0 20px 50px rgba(43,43,43,.12)}
+.tier.feat{border:2px solid var(--sakura);box-shadow:0 20px 50px rgba(217,140,160,.2)}
+.tier.feat::before{content:"◆";position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--sakura);color:#fff;width:26px;height:26px;border-radius:50%;font-size:.7rem;display:grid;place-items:center}
+.tier h3{font-size:1.5rem;margin-bottom:8px}
+.tier .price{font-family:var(--serif);font-size:2.6rem;color:var(--ink);margin:6px 0 4px;letter-spacing:.02em}
+.tier .per{font-size:.8rem;color:#948c7d;letter-spacing:.05em;min-height:1em}
+.tier .tdesc{color:#5c564b;font-size:.94rem;margin:20px 0 28px;flex:1}
+.tier .btn{width:100%}
+.btn-dark{background:var(--ink);color:var(--washi)}
+.btn-dark:hover{background:var(--ink-2)}
+.securenote{text-align:center;margin-top:30px;font-size:.86rem;color:#8a8273;letter-spacing:.03em}
+@media(max-width:780px){.tiers{grid-template-columns:1fr}.tier.feat{transform:none}}
+
+/* intl strip */
+.intl{background:linear-gradient(120deg,var(--sakura-pale),var(--washi-2));text-align:center}
+.langchips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:36px}
+.chip{background:#fff;border:1px solid var(--line);border-radius:40px;padding:8px 18px;font-size:.84rem;color:var(--sumi);letter-spacing:.03em}
+
+/* final */
+.final{background:radial-gradient(120% 120% at 50% 0%,#232834,#0f1218);color:var(--washi);text-align:center;padding:120px 0}
+.final h2{font-size:clamp(2rem,5vw,3.2rem);margin-bottom:34px;color:var(--washi)}
+
+/* footer */
+footer{background:#0c0f14;color:rgba(244,239,227,.6);text-align:center;padding:48px 20px;font-size:.84rem;letter-spacing:.03em}
+footer .fbrand{font-family:var(--mincho);color:var(--washi);font-size:1.1rem;letter-spacing:.1em;margin-bottom:10px}
+footer a{color:var(--sakura-soft);text-decoration:none}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(26px);transition:.8s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#top"><span class="kanji">桜月流</span><span class="romaji">O-Getsu Ryū</span></a>
+    <nav class="nav">
+      <a class="nlink" href="#learn" data-k="nav_learn">学ぶ内容</a>
+      <a class="nlink" href="#included" data-k="nav_incl">毎月の内容</a>
+      <a class="nlink" href="#membership" data-k="nav_mem">入会</a>
+      <span class="langsel">
+        <select id="lang" aria-label="Language"></select>
+      </span>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="enso"></div>
+  <svg class="katana" width="520" height="520" viewBox="0 0 520 520" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs><linearGradient id="blade" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#eef1f5" stop-opacity=".0"/>
+      <stop offset=".45" stop-color="#c7ccd4" stop-opacity=".75"/>
+      <stop offset=".55" stop-color="#9aa1ab" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#5c636e" stop-opacity=".2"/>
+    </linearGradient></defs>
+    <path d="M70 450 C 200 430, 360 300, 470 70 L 478 78 C 372 316, 212 444, 86 466 Z" fill="url(#blade)"/>
+    <rect x="58" y="452" width="58" height="12" rx="3" transform="rotate(-20 58 452)" fill="#b89766" opacity=".55"/>
+    <rect x="40" y="470" width="40" height="30" rx="4" transform="rotate(-20 40 470)" fill="#2b2b2b" opacity=".5"/>
+  </svg>
+  <div class="hero-inner">
+    <div class="kicker" data-k="hero_kicker">Authentic Japanese Tradition</div>
+    <h1>桜月流</h1>
+    <div class="romaji-big">O-Getsu Ryū</div>
+    <p class="tagline" data-k="tagline">剣・書・禅——日本の生きた技をあなたの手に。</p>
+    <p class="herosub" data-k="herosub">本物の日本の伝統を、世界のどこからでもオンラインで学ぶ。</p>
+    <div class="cta-row">
+      <a class="btn btn-primary cta" href="#" target="_blank" rel="noopener" data-k="cta_free">無料ではじめる</a>
+      <a class="btn btn-ghost" href="#membership" data-k="cta_see">入会について見る</a>
+    </div>
+  </div>
+  <div class="scroll-cue serif">SCROLL</div>
+</section>
+
+<!-- TRADITION -->
+<section class="band center" id="tradition">
+  <div class="wrap reveal">
+    <div class="eyebrow" data-k="s1k">正統の流派</div>
+    <div class="rule"></div>
+    <h2 data-k="s1t">本物の日本の剣の伝統を、認定された流派から</h2>
+    <p class="lead" data-k="s1b">桜月流（O-Getsu Ryū）は、剣・書・瞑想という日本の技を受け継いでいます。その一歩一歩を、どこにいても学べます。</p>
+  </div>
+</section>
+
+<!-- PILLARS -->
+<section class="band center" id="learn" style="background:var(--washi-2);padding-top:90px">
+  <div class="wrap">
+    <div class="eyebrow reveal" data-k="pt">学ぶ内容</div>
+    <div class="rule reveal"></div>
+    <div class="pillars">
+      <div class="pillar reveal"><div class="big">剣</div><h3 data-k="p1t">剣</h3><p data-k="p1d">日本刀の型・斬り・下緒の結び。ゆっくり、ていねいに。</p></div>
+      <div class="pillar reveal"><div class="big">書</div><h3 data-k="p2t">書</h3><p data-k="p2d">日本の書道——一筆に宿る呼吸と線。</p></div>
+      <div class="pillar reveal"><div class="big">禅</div><h3 data-k="p3t">禅</h3><p data-k="p3d">刀を手にする前に心を鎮める瞑想。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- INCLUDED -->
+<section class="band dark center" id="included">
+  <div class="wrap">
+    <div class="eyebrow reveal" data-k="it">毎月の内容</div>
+    <div class="rule reveal"></div>
+    <div class="incl">
+      <div class="incl-card reveal"><div class="num">2</div><p data-k="i1">毎月あたらしい稽古を2本</p></div>
+      <div class="incl-card reveal"><div class="num">1</div><p data-k="i2">月に一度のオンライン・ライブ稽古</p></div>
+      <div class="incl-card reveal"><div class="num">∞</div><p data-k="i3">自分のペースで、動画でくり返し学べる</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- MEMBERSHIP -->
+<section class="band center" id="membership">
+  <div class="wrap">
+    <div class="eyebrow reveal" data-k="mt">あなたの道をえらぶ</div>
+    <div class="rule reveal"></div>
+    <p class="lead reveal" data-k="ms">月額制。いつでも解約できます。決済はStripeで安全に。</p>
+    <div class="tiers">
+      <div class="tier reveal">
+        <h3 data-k="tfN">初級</h3>
+        <div class="price" data-k="tfP">無料</div>
+        <div class="per">&nbsp;</div>
+        <p class="tdesc" data-k="tfD">まずは道の入口へ。入門の稽古を無料で。</p>
+        <a class="btn btn-dark cta" href="#" target="_blank" rel="noopener" data-k="cta_free">無料ではじめる</a>
+      </div>
+      <div class="tier feat reveal">
+        <h3 data-k="tmN">中級</h3>
+        <div class="price">¥10,000</div>
+        <div class="per" data-k="per_mo">/ 月</div>
+        <p class="tdesc" data-k="tmD">毎月の本編と、ライブ稽古のすべて。</p>
+        <a class="btn btn-primary cta" href="#" target="_blank" rel="noopener" data-k="join">入会する</a>
+      </div>
+      <div class="tier reveal">
+        <h3 data-k="taN">上級</h3>
+        <div class="price">¥18,000</div>
+        <div class="per" data-k="per_mo">/ 月</div>
+        <p class="tdesc" data-k="taD">すべての内容に、より深い指導を。</p>
+        <a class="btn btn-dark cta" href="#" target="_blank" rel="noopener" data-k="join">入会する</a>
+      </div>
+    </div>
+    <p class="securenote"><span data-k="secure">決済はStripeで安全に処理されます</span></p>
+  </div>
+</section>
+
+<!-- INTL -->
+<section class="band intl" id="intl">
+  <div class="wrap reveal">
+    <div class="eyebrow" data-k="intlT">世界中の学び手のために</div>
+    <div class="rule"></div>
+    <p class="lead" data-k="intlB">10の言語に対応。本物の日本文化を、どこからでも。</p>
+    <div class="langchips" id="chips"></div>
+  </div>
+</section>
+
+<!-- FINAL -->
+<section class="final">
+  <div class="wrap reveal">
+    <h2 data-k="finalT">今日、あなたの道をはじめる</h2>
+    <a class="btn btn-primary cta" href="#" target="_blank" rel="noopener" data-k="cta_free">無料ではじめる</a>
+  </div>
+</section>
+
+<footer>
+  <div class="fbrand">桜月流 · O-Getsu Ryū</div>
+  <div data-k="footerRole">特定非営利活動法人 桜月流インターナショナル</div>
+  <div style="margin-top:10px;opacity:.7">© <span id="yr"></span> O-Getsu Ryū International. All Rights Reserved.</div>
+</footer>
+
+<script>
+const ONE_STREAM="https://one-stream.io/catalog/PUiq40t7puXOj5rdghDedfyVca43";
+const LANGS=[["ja","日本語"],["en","English"],["de","Deutsch"],["nl","Nederlands"],["zh","中文"],["ko","한국어"],["es","Español"],["ru","Русский"],["hi","हिन्दी"],["fr","Français"]];
+
+const I18N={
+ja:{nav_learn:"学ぶ内容",nav_incl:"毎月の内容",nav_mem:"入会",hero_kicker:"正統なる日本の伝統",tagline:"剣・書・禅——日本の生きた技をあなたの手に。",herosub:"本物の日本の伝統を、世界のどこからでもオンラインで学ぶ。",cta_free:"無料ではじめる",cta_see:"入会について見る",s1k:"正統の流派",s1t:"本物の日本の剣の伝統を、認定された流派から",s1b:"桜月流（O-Getsu Ryū）は、剣・書・瞑想という日本の技を受け継いでいます。その一歩一歩を、どこにいても学べます。",pt:"学ぶ内容",p1t:"剣",p1d:"日本刀の型・斬り・下緒の結び。ゆっくり、ていねいに。",p2t:"書",p2d:"日本の書道——一筆に宿る呼吸と線。",p3t:"禅",p3d:"刀を手にする前に心を鎮める瞑想。",it:"毎月の内容",i1:"毎月あたらしい稽古を2本",i2:"月に一度のオンライン・ライブ稽古",i3:"自分のペースで、動画でくり返し学べる",mt:"あなたの道をえらぶ",ms:"月額制。いつでも解約できます。決済はStripeで安全に。",tfN:"初級",tfP:"無料",tfD:"まずは道の入口へ。入門の稽古を無料で。",tmN:"中級",tmD:"毎月の本編と、ライブ稽古のすべて。",taN:"上級",taD:"すべての内容に、より深い指導を。",join:"入会する",per_mo:"/ 月",secure:"決済はStripeで安全に処理されます",intlT:"世界中の学び手のために",intlB:"10の言語に対応。本物の日本文化を、どこからでも。",finalT:"今日、あなたの道をはじめる",footerRole:"特定非営利活動法人 桜月流インターナショナル"},
+en:{nav_learn:"Lessons",nav_incl:"Monthly",nav_mem:"Membership",hero_kicker:"Authentic Japanese Tradition",tagline:"The living art of the Japanese sword, brush, and breath.",herosub:"Learn an authentic Japanese tradition online — from anywhere in the world.",cta_free:"Start free",cta_see:"See membership",s1k:"A genuine lineage",s1t:"An authentic Japanese sword tradition, taught by a recognized school",s1b:"O-Getsu Ryū preserves the Japanese arts of the sword, calligraphy, and meditation. Now you can study them, step by step, wherever you are.",pt:"What you will learn",p1t:"The Sword",p1d:"Forms, cuts, and sword-cord knots — taught slowly and clearly.",p2t:"The Brush",p2d:"Japanese calligraphy: the breath and the line.",p3t:"The Breath",p3d:"Meditation to quiet the mind before the blade.",it:"What's included every month",i1:"Two new lessons every month",i2:"One live online session each month",i3:"Learn at your own pace, with video you can revisit",mt:"Choose your path",ms:"Monthly membership. Cancel anytime. Secure payment by Stripe.",tfN:"Beginner",tfP:"Free",tfD:"Taste the way. Introductory lessons at no cost.",tmN:"Intermediate",tmD:"The full monthly lessons and the live session.",taN:"Advanced",taD:"Everything, plus deeper guidance for dedicated students.",join:"Join",per_mo:"/ mo",secure:"Payments are processed securely by Stripe",intlT:"Made for students around the world",intlB:"Available in ten languages. Study authentic Japanese culture from anywhere.",finalT:"Begin your way today",footerRole:"O-Getsu Ryū International (non-profit)"},
+de:{nav_learn:"Lektionen",nav_incl:"Monatlich",nav_mem:"Mitgliedschaft",hero_kicker:"Authentische japanische Tradition",tagline:"Die lebendige Kunst von japanischem Schwert, Pinsel und Atem.",herosub:"Lernen Sie eine authentische japanische Tradition online – von überall auf der Welt.",cta_free:"Kostenlos starten",cta_see:"Mitgliedschaft ansehen",s1k:"Eine echte Überlieferung",s1t:"Eine authentische japanische Schwerttradition, gelehrt von einer anerkannten Schule",s1b:"O-Getsu Ryū bewahrt die japanischen Künste des Schwerts, der Kalligrafie und der Meditation. Jetzt können Sie sie Schritt für Schritt lernen, wo immer Sie sind.",pt:"Was Sie lernen",p1t:"Das Schwert",p1d:"Formen, Schnitte und Schwertschnur-Knoten – langsam und klar vermittelt.",p2t:"Der Pinsel",p2d:"Japanische Kalligrafie: der Atem und die Linie.",p3t:"Der Atem",p3d:"Meditation, die den Geist vor der Klinge zur Ruhe bringt.",it:"Jeden Monat enthalten",i1:"Zwei neue Lektionen jeden Monat",i2:"Eine Live-Online-Sitzung pro Monat",i3:"Lernen Sie in Ihrem Tempo, mit Videos zum Wiederholen",mt:"Wählen Sie Ihren Weg",ms:"Monatliche Mitgliedschaft. Jederzeit kündbar. Sichere Zahlung über Stripe.",tfN:"Anfänger",tfP:"Kostenlos",tfD:"Kosten Sie den Weg. Einführende Lektionen gratis.",tmN:"Mittelstufe",tmD:"Die vollständigen Monatslektionen und die Live-Sitzung.",taN:"Fortgeschritten",taD:"Alles, plus tiefere Anleitung für engagierte Schüler.",join:"Beitreten",per_mo:"/ Mon.",secure:"Zahlungen werden sicher über Stripe abgewickelt",intlT:"Für Schüler auf der ganzen Welt",intlB:"In zehn Sprachen verfügbar. Studieren Sie authentische japanische Kultur von überall.",finalT:"Beginnen Sie heute Ihren Weg",footerRole:"O-Getsu Ryū International (gemeinnützig)"},
+nl:{nav_learn:"Lessen",nav_incl:"Maandelijks",nav_mem:"Lidmaatschap",hero_kicker:"Authentieke Japanse traditie",tagline:"De levende kunst van het Japanse zwaard, penseel en de adem.",herosub:"Leer een authentieke Japanse traditie online – waar u ook bent.",cta_free:"Gratis beginnen",cta_see:"Lidmaatschap bekijken",s1k:"Een echte overlevering",s1t:"Een authentieke Japanse zwaardtraditie, onderwezen door een erkende school",s1b:"O-Getsu Ryū bewaart de Japanse kunsten van het zwaard, de kalligrafie en de meditatie. Nu kunt u ze stap voor stap leren, waar u ook bent.",pt:"Wat u leert",p1t:"Het Zwaard",p1d:"Vormen, sneden en zwaardkoord-knopen – rustig en duidelijk uitgelegd.",p2t:"Het Penseel",p2d:"Japanse kalligrafie: de adem en de lijn.",p3t:"De Adem",p3d:"Meditatie die de geest tot rust brengt vóór het zwaard.",it:"Elke maand inbegrepen",i1:"Twee nieuwe lessen per maand",i2:"Eén live online sessie per maand",i3:"Leer in uw eigen tempo, met video's die u kunt herhalen",mt:"Kies uw pad",ms:"Maandelijks lidmaatschap. Altijd opzegbaar. Veilig betalen via Stripe.",tfN:"Beginner",tfP:"Gratis",tfD:"Proef de weg. Inleidende lessen kosteloos.",tmN:"Gevorderd",tmD:"De volledige maandlessen en de live sessie.",taN:"Expert",taD:"Alles, plus diepere begeleiding voor toegewijde leerlingen.",join:"Lid worden",per_mo:"/ mnd",secure:"Betalingen worden veilig verwerkt via Stripe",intlT:"Gemaakt voor leerlingen over de hele wereld",intlB:"Beschikbaar in tien talen. Studeer authentieke Japanse cultuur, waar u ook bent.",finalT:"Begin vandaag uw weg",footerRole:"O-Getsu Ryū International (non-profit)"},
+zh:{nav_learn:"课程",nav_incl:"每月内容",nav_mem:"会员",hero_kicker:"正统的日本传统",tagline:"剑、书、禅——鲜活的日本之道，交予你手。",herosub:"在世界任何角落，在线研习正统的日本传统。",cta_free:"免费开始",cta_see:"了解会员",s1k:"正统传承",s1t:"正统的日本剑道传统，由受认可的流派传授",s1b:"樱月流（O-Getsu Ryū）传承着剑术、书法与冥想的日本技艺。如今，无论你身在何处，都能一步步研习。",pt:"你将学到",p1t:"剑",p1d:"日本刀的型、斩击与下绪绳结——缓慢而清晰地传授。",p2t:"书",p2d:"日本书法：一笔之间的呼吸与线条。",p3t:"禅",p3d:"执刀之前，让心沉静的冥想。",it:"每月包含",i1:"每月两节全新课程",i2:"每月一次在线直播研习",i3:"以自己的节奏学习，视频可反复观看",mt:"选择你的道路",ms:"按月订阅，随时可取消。由 Stripe 安全支付。",tfN:"初级",tfP:"免费",tfD:"先尝此道。入门课程，免费体验。",tmN:"中级",tmD:"完整的每月课程与直播研习。",taN:"高级",taD:"全部内容，并为志诚者提供更深入的指导。",join:"加入",per_mo:"/ 月",secure:"支付由 Stripe 安全处理",intlT:"为世界各地的学习者而设",intlB:"支持十种语言。随时随地研习正统日本文化。",finalT:"今天，踏上你的道路",footerRole:"特定非营利活动法人 樱月流国际"},
+ko:{nav_learn:"수련 내용",nav_incl:"매월 제공",nav_mem:"가입",hero_kicker:"정통 일본 전통",tagline:"검·서·선 — 살아 있는 일본의 기예를 당신의 손에.",herosub:"정통 일본 전통을 세계 어디에서나 온라인으로 배우세요.",cta_free:"무료로 시작",cta_see:"가입 안내 보기",s1k:"정통의 유파",s1t:"공인된 유파가 가르치는 정통 일본 검술 전통",s1b:"오게쓰류(O-Getsu Ryū)는 검술·서예·명상이라는 일본의 기예를 이어 왔습니다. 이제 어디에 있든 한 걸음씩 배울 수 있습니다.",pt:"배우는 내용",p1t:"검",p1d:"일본도의 형(型), 베기, 그리고 칼끈 매듭 — 천천히 또렷하게.",p2t:"서",p2d:"일본 서예: 한 획에 깃든 호흡과 선.",p3t:"선",p3d:"칼을 쥐기 전, 마음을 가라앉히는 명상.",it:"매월 제공되는 내용",i1:"매월 새로운 수련 2편",i2:"매월 한 번의 온라인 라이브 수련",i3:"영상으로 자신의 속도에 맞춰 반복 수련",mt:"당신의 길을 선택하세요",ms:"월 구독제. 언제든 해지 가능. Stripe로 안전하게 결제.",tfN:"초급",tfP:"무료",tfD:"먼저 길을 맛보세요. 입문 수련을 무료로.",tmN:"중급",tmD:"매월의 본편과 라이브 수련 전부.",taN:"상급",taD:"모든 내용에, 정진하는 이를 위한 더 깊은 가르침까지.",join:"가입하기",per_mo:"/ 월",secure:"결제는 Stripe로 안전하게 처리됩니다",intlT:"전 세계의 배우는 이를 위하여",intlB:"10개 언어 지원. 정통 일본 문화를 어디에서나.",finalT:"오늘, 당신의 길을 시작하세요",footerRole:"특정비영리활동법인 오게쓰류 인터내셔널"},
+es:{nav_learn:"Lecciones",nav_incl:"Cada mes",nav_mem:"Membresía",hero_kicker:"Auténtica tradición japonesa",tagline:"El arte vivo de la espada, el pincel y el aliento japoneses.",herosub:"Aprende una auténtica tradición japonesa en línea, desde cualquier lugar del mundo.",cta_free:"Empezar gratis",cta_see:"Ver membresía",s1k:"Un linaje genuino",s1t:"Una auténtica tradición japonesa de la espada, enseñada por una escuela reconocida",s1b:"O-Getsu Ryū preserva las artes japonesas de la espada, la caligrafía y la meditación. Ahora puedes estudiarlas, paso a paso, estés donde estés.",pt:"Lo que aprenderás",p1t:"La Espada",p1d:"Formas, cortes y nudos del cordón de la espada, enseñados con calma y claridad.",p2t:"El Pincel",p2d:"Caligrafía japonesa: el aliento y la línea.",p3t:"El Aliento",p3d:"Meditación para serenar la mente antes del filo.",it:"Incluido cada mes",i1:"Dos lecciones nuevas cada mes",i2:"Una sesión en vivo en línea al mes",i3:"Aprende a tu ritmo, con vídeos que puedes repasar",mt:"Elige tu camino",ms:"Membresía mensual. Cancela cuando quieras. Pago seguro con Stripe.",tfN:"Principiante",tfP:"Gratis",tfD:"Prueba el camino. Lecciones introductorias sin coste.",tmN:"Intermedio",tmD:"Las lecciones mensuales completas y la sesión en vivo.",taN:"Avanzado",taD:"Todo, más una guía más profunda para estudiantes dedicados.",join:"Unirse",per_mo:"/ mes",secure:"Los pagos se procesan de forma segura con Stripe",intlT:"Hecho para estudiantes de todo el mundo",intlB:"Disponible en diez idiomas. Estudia auténtica cultura japonesa desde cualquier lugar.",finalT:"Comienza hoy tu camino",footerRole:"O-Getsu Ryū International (ONG)"},
+ru:{nav_learn:"Уроки",nav_incl:"Каждый месяц",nav_mem:"Членство",hero_kicker:"Подлинная японская традиция",tagline:"Живое искусство японского меча, кисти и дыхания.",herosub:"Изучайте подлинную японскую традицию онлайн — из любой точки мира.",cta_free:"Начать бесплатно",cta_see:"О членстве",s1k:"Подлинная школа",s1t:"Подлинная японская традиция меча, которой обучает признанная школа",s1b:"О-Гэцу Рю (O-Getsu Ryū) хранит японские искусства меча, каллиграфии и медитации. Теперь вы можете осваивать их шаг за шагом, где бы вы ни находились.",pt:"Чему вы научитесь",p1t:"Меч",p1d:"Формы, разрезы и узлы шнура меча — медленно и ясно.",p2t:"Кисть",p2d:"Японская каллиграфия: дыхание и линия.",p3t:"Дыхание",p3d:"Медитация, успокаивающая ум перед клинком.",it:"Каждый месяц включено",i1:"Два новых урока каждый месяц",i2:"Одно живое онлайн-занятие в месяц",i3:"Учитесь в своём темпе, с видео, которое можно пересматривать",mt:"Выберите свой путь",ms:"Ежемесячное членство. Отмена в любое время. Безопасная оплата через Stripe.",tfN:"Начальный",tfP:"Бесплатно",tfD:"Почувствуйте путь. Вводные уроки бесплатно.",tmN:"Средний",tmD:"Полные ежемесячные уроки и живое занятие.",taN:"Продвинутый",taD:"Всё это, плюс более глубокое наставничество для усердных учеников.",join:"Присоединиться",per_mo:"/ мес",secure:"Платежи безопасно обрабатываются через Stripe",intlT:"Создано для учеников по всему миру",intlB:"Доступно на десяти языках. Изучайте подлинную японскую культуру откуда угодно.",finalT:"Начните свой путь сегодня",footerRole:"O-Getsu Ryū International (НКО)"},
+hi:{nav_learn:"पाठ",nav_incl:"हर माह",nav_mem:"सदस्यता",hero_kicker:"प्रामाणिक जापानी परंपरा",tagline:"जापानी तलवार, तूलिका और श्वास की जीवंत कला।",herosub:"एक प्रामाणिक जापानी परंपरा ऑनलाइन सीखें — दुनिया में कहीं से भी।",cta_free:"निःशुल्क शुरू करें",cta_see:"सदस्यता देखें",s1k:"एक प्रामाणिक परंपरा",s1t:"एक मान्यता प्राप्त विद्यालय द्वारा सिखाई जाने वाली प्रामाणिक जापानी तलवार परंपरा",s1b:"ओ-गेत्सु र्यू (O-Getsu Ryū) तलवार, सुलेख और ध्यान की जापानी कलाओं को सहेजे हुए है। अब आप इन्हें, कदम दर कदम, कहीं से भी सीख सकते हैं।",pt:"आप क्या सीखेंगे",p1t:"तलवार",p1d:"जापानी तलवार की मुद्राएँ, वार और डोरी की गाँठें — धीरे और स्पष्ट रूप से।",p2t:"तूलिका",p2d:"जापानी सुलेख: श्वास और रेखा।",p3t:"श्वास",p3d:"तलवार थामने से पहले मन को शांत करने वाला ध्यान।",it:"हर माह शामिल",i1:"हर माह दो नए पाठ",i2:"हर माह एक लाइव ऑनलाइन सत्र",i3:"अपनी गति से सीखें, ऐसे वीडियो के साथ जिन्हें आप दोहरा सकते हैं",mt:"अपना मार्ग चुनें",ms:"मासिक सदस्यता। कभी भी रद्द करें। Stripe से सुरक्षित भुगतान।",tfN:"प्रारंभिक",tfP:"निःशुल्क",tfD:"मार्ग का स्वाद लें। परिचयात्मक पाठ निःशुल्क।",tmN:"मध्यम",tmD:"पूर्ण मासिक पाठ और लाइव सत्र।",taN:"उन्नत",taD:"सब कुछ, साथ ही समर्पित शिष्यों के लिए गहन मार्गदर्शन।",join:"शामिल हों",per_mo:"/ माह",secure:"भुगतान Stripe द्वारा सुरक्षित रूप से संसाधित होते हैं",intlT:"दुनिया भर के शिष्यों के लिए",intlB:"दस भाषाओं में उपलब्ध। प्रामाणिक जापानी संस्कृति कहीं से भी सीखें।",finalT:"आज ही अपना मार्ग शुरू करें",footerRole:"O-Getsu Ryū International (गैर-लाभकारी)"},
+fr:{nav_learn:"Leçons",nav_incl:"Chaque mois",nav_mem:"Adhésion",hero_kicker:"Tradition japonaise authentique",tagline:"L'art vivant du sabre, du pinceau et du souffle japonais.",herosub:"Apprenez une tradition japonaise authentique en ligne — où que vous soyez.",cta_free:"Commencer gratuitement",cta_see:"Voir l'adhésion",s1k:"Une lignée authentique",s1t:"Une authentique tradition japonaise du sabre, enseignée par une école reconnue",s1b:"O-Getsu Ryū préserve les arts japonais du sabre, de la calligraphie et de la méditation. Vous pouvez désormais les étudier, pas à pas, où que vous soyez.",pt:"Ce que vous apprendrez",p1t:"Le Sabre",p1d:"Formes, coupes et nœuds de cordon du sabre — enseignés avec lenteur et clarté.",p2t:"Le Pinceau",p2d:"Calligraphie japonaise : le souffle et la ligne.",p3t:"Le Souffle",p3d:"Une méditation pour apaiser l'esprit avant la lame.",it:"Inclus chaque mois",i1:"Deux nouvelles leçons chaque mois",i2:"Une séance en direct en ligne par mois",i3:"Apprenez à votre rythme, avec des vidéos à revoir",mt:"Choisissez votre voie",ms:"Adhésion mensuelle. Résiliable à tout moment. Paiement sécurisé par Stripe.",tfN:"Débutant",tfP:"Gratuit",tfD:"Goûtez à la voie. Leçons d'introduction gratuites.",tmN:"Intermédiaire",tmD:"Les leçons mensuelles complètes et la séance en direct.",taN:"Avancé",taD:"Tout cela, plus un accompagnement approfondi pour les élèves assidus.",join:"Rejoindre",per_mo:"/ mois",secure:"Les paiements sont traités en toute sécurité par Stripe",intlT:"Conçu pour les élèves du monde entier",intlB:"Disponible en dix langues. Étudiez la culture japonaise authentique où que vous soyez.",finalT:"Commencez votre voie aujourd'hui",footerRole:"O-Getsu Ryū International (association)"}
+};
+
+// build language select + chips
+const sel=document.getElementById('lang'), chips=document.getElementById('chips');
+LANGS.forEach(([c,n])=>{
+  const o=document.createElement('option');o.value=c;o.textContent=n;sel.appendChild(o);
+  const ch=document.createElement('span');ch.className='chip';ch.textContent=n;chips.appendChild(ch);
+});
+function apply(lang){
+  const d=I18N[lang]||I18N.en;
+  document.documentElement.lang=lang;
+  document.querySelectorAll('[data-k]').forEach(el=>{const k=el.getAttribute('data-k');if(d[k]!=null)el.textContent=d[k];});
+  sel.value=lang; try{localStorage.setItem('ogr_lang',lang);}catch(e){}
+}
+sel.addEventListener('change',()=>apply(sel.value));
+// CTA links
+document.querySelectorAll('.cta').forEach(a=>a.href=ONE_STREAM);
+// init: saved > browser > ja
+let init='ja';
+try{const s=localStorage.getItem('ogr_lang');if(s&&I18N[s])init=s;else{const b=(navigator.language||'').slice(0,2);if(I18N[b])init=b;}}catch(e){}
+apply(init);
+document.getElementById('yr').textContent=new Date().getFullYear();
+
+// petals
+const hero=document.querySelector('.hero');
+for(let i=0;i<16;i++){const p=document.createElement('span');p.className='petal';
+  p.style.left=Math.random()*100+'%';const s=8+Math.random()*12;p.style.width=s+'px';p.style.height=s+'px';
+  p.style.animationDuration=(9+Math.random()*9)+'s';p.style.animationDelay=(-Math.random()*12)+'s';
+  p.style.opacity=.4+Math.random()*.5;hero.appendChild(p);}
+
+// reveal on scroll
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in');}),{threshold:.14});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
