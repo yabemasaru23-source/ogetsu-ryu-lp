@@ -152,7 +152,16 @@ footer a{color:var(--sakura-soft);text-decoration:none}
 .sensei-role{font-family:var(--serif);letter-spacing:.14em;text-transform:uppercase;color:var(--seal);font-size:.8rem;margin-bottom:16px}
 .sensei-card p{color:#5c564b;font-size:.97rem}
 .ph{color:#b19a78;font-style:italic}
+img.sensei-photo{object-fit:cover}
+.se-rom{font-family:var(--serif);font-size:.95rem;color:#948c7d;letter-spacing:.1em;margin-left:8px}
 @media(max-width:700px){.sensei-card{flex-direction:column;text-align:center}.sensei-photo{width:100%;flex-basis:auto}}
+
+/* gallery strip */
+.gallery{padding:0 0 74px;background:#fff}
+.gstrip{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.gstrip img{width:100%;height:300px;object-fit:cover;display:block}
+.gcap{text-align:center;padding:28px 20px 0;font-family:var(--serif);letter-spacing:.12em;color:#8a8273;font-size:.92rem}
+@media(max-width:780px){.gstrip{grid-template-columns:1fr}.gstrip img{height:230px}}
 
 /* voices */
 .voices{background:var(--washi-2)}
@@ -230,7 +239,7 @@ footer a{color:var(--sakura-soft);text-decoration:none}
     <div class="eyebrow" data-k="hk">由緒</div>
     <div class="rule"></div>
     <h2 data-k="ht">受け継がれてきた道</h2>
-    <p class="lead" data-k="hb">桜月流は、剣・書・瞑想という日本の身体文化を今に伝える流派です。特定非営利活動法人 桜月流インターナショナルとして、その技と精神を世界へ届けています。</p>
+    <p class="lead" data-k="hb">桜月流美剱道は、失われゆく日本のツルギの精神を今に甦らせ、そこに芸術性を加えて進化させる——日本で唯一の剱舞（けんぶ）の流派です。剣・書・瞑想を通じて心身を調え、特定非営利活動法人 桜月流インターナショナルとして、その技と精神を世界へ届けています。</p>
   </div>
 </section>
 
@@ -247,6 +256,16 @@ footer a{color:var(--sakura-soft);text-decoration:none}
   </div>
 </section>
 
+<!-- GALLERY -->
+<section class="gallery" id="gallery">
+  <div class="gstrip reveal">
+    <img src="images/gal1.jpg" alt="桜月流美剱道 稽古 — paired sword practice" loading="lazy">
+    <img src="images/gal2.jpg" alt="桜月流美剱道 国際セミナー — international seminar" loading="lazy">
+    <img src="images/gal3.jpg" alt="桜月流美剱道 稽古 — sword training" loading="lazy">
+  </div>
+  <p class="gcap" data-k="gcap">オランダ・欧州をはじめ、世界で重ねてきた稽古</p>
+</section>
+
 <!-- SENSEI -->
 <section class="band center" id="sensei">
   <div class="wrap">
@@ -254,11 +273,11 @@ footer a{color:var(--sakura-soft);text-decoration:none}
     <div class="rule reveal"></div>
     <h2 class="reveal" data-k="set2">日本の師範から直接</h2>
     <div class="sensei-card reveal">
-      <div class="sensei-photo">師範のお写真<br>（ご提供ください）</div>
+      <img class="sensei-photo" src="images/sensei.jpg" alt="松木史雄 — 桜月流美剱道 師範 / Fumio Matsuki">
       <div>
-        <h3 class="ph">（師範のお名前）</h3>
-        <div class="sensei-role">O-Getsu Ryū · Master Instructor</div>
-        <p class="ph">※ここに師範のご紹介（お名前・肩書き・ご経歴・流派での歩み）が入ります。確認できる事実のみ掲載します。内容をお知らせください。</p>
+        <h3>松木 史雄<span class="se-rom">Fumio Matsuki</span></h3>
+        <div class="sensei-role" data-k="se_role">桜月流美剱道 師範</div>
+        <p data-k="se_bio">日本で唯一の剱舞（けんぶ）の流派・桜月流美剱道を率いる師範。失われゆく日本のツルギの精神に芸術性を加え、〈SAMURAI ARTS〉として国内外へ伝えています。オランダをはじめ欧州各地でセミナーを重ねてきました。</p>
       </div>
     </div>
   </div>
@@ -346,6 +365,11 @@ footer a{color:var(--sakura-soft);text-decoration:none}
 <footer>
   <div class="fbrand">桜月流 · O-Getsu Ryū</div>
   <div data-k="footerRole">特定非営利活動法人 桜月流インターナショナル</div>
+  <div style="margin-top:14px">
+    <a href="https://o-getsu.jp/" target="_blank" rel="noopener">公式サイト o-getsu.jp</a>
+    &nbsp;·&nbsp;
+    <a href="https://www.facebook.com/ogetsuryu/" target="_blank" rel="noopener">Facebook</a>
+  </div>
   <div style="margin-top:10px;opacity:.7">© <span id="yr"></span> O-Getsu Ryū International. All Rights Reserved.</div>
 </footer>
 
@@ -354,8 +378,8 @@ const ONE_STREAM="https://one-stream.io/catalog/PUiq40t7puXOj5rdghDedfyVca43";
 const LANGS=[["ja","日本語"],["en","English"],["de","Deutsch"],["nl","Nederlands"],["zh","中文"],["ko","한국어"],["es","Español"],["ru","Русский"],["hi","हिन्दी"],["fr","Français"]];
 
 const I18N={
-ja:{nav_learn:"学ぶ内容",nav_incl:"毎月の内容",nav_mem:"入会",hero_kicker:"正統なる日本の伝統",tagline:"剣・書・禅——日本の生きた技をあなたの手に。",herosub:"本物の日本の伝統を、世界のどこからでもオンラインで学ぶ。",cta_free:"無料ではじめる",cta_see:"入会について見る",s1k:"正統の流派",s1t:"本物の日本の剣の伝統を、認定された流派から",s1b:"桜月流（O-Getsu Ryū）は、剣・書・瞑想という日本の技を受け継いでいます。その一歩一歩を、どこにいても学べます。",pt:"学ぶ内容",p1t:"剣",p1d:"日本刀の型・斬り・下緒の結び。ゆっくり、ていねいに。",p2t:"書",p2d:"日本の書道——一筆に宿る呼吸と線。",p3t:"禅",p3d:"刀を手にする前に心を鎮める瞑想。",it:"毎月の内容",i1:"毎月あたらしい稽古を2本",i2:"月に一度のオンライン・ライブ稽古",i3:"自分のペースで、動画でくり返し学べる",mt:"あなたの道をえらぶ",ms:"月額制。いつでも解約できます。決済はStripeで安全に。",tfN:"初級",tfP:"無料",tfD:"まずは道の入口へ。入門の稽古を無料で。",tmN:"中級",tmD:"毎月の本編と、ライブ稽古のすべて。",taN:"上級",taD:"すべての内容に、より深い指導を。",join:"入会する",per_mo:"/ 月",secure:"決済はStripeで安全に処理されます",intlT:"世界中の学び手のために",intlB:"10の言語に対応。本物の日本文化を、どこからでも。",finalT:"今日、あなたの道をはじめる",footerRole:"特定非営利活動法人 桜月流インターナショナル",hk:"由緒",ht:"受け継がれてきた道",hb:"桜月流は、剣・書・瞑想という日本の身体文化を今に伝える流派です。特定非営利活動法人 桜月流インターナショナルとして、その技と精神を世界へ届けています。",sek:"師範",set2:"日本の師範から直接",vok:"受講者の声",vot:"世界の学び手たちから"},
-en:{nav_learn:"Lessons",nav_incl:"Monthly",nav_mem:"Membership",hero_kicker:"Authentic Japanese Tradition",tagline:"The living art of the Japanese sword, brush, and breath.",herosub:"Learn an authentic Japanese tradition online — from anywhere in the world.",cta_free:"Start free",cta_see:"See membership",s1k:"A genuine lineage",s1t:"An authentic Japanese sword tradition, taught by a recognized school",s1b:"O-Getsu Ryū preserves the Japanese arts of the sword, calligraphy, and meditation. Now you can study them, step by step, wherever you are.",pt:"What you will learn",p1t:"The Sword",p1d:"Forms, cuts, and sword-cord knots — taught slowly and clearly.",p2t:"The Brush",p2d:"Japanese calligraphy: the breath and the line.",p3t:"The Breath",p3d:"Meditation to quiet the mind before the blade.",it:"What's included every month",i1:"Two new lessons every month",i2:"One live online session each month",i3:"Learn at your own pace, with video you can revisit",mt:"Choose your path",ms:"Monthly membership. Cancel anytime. Secure payment by Stripe.",tfN:"Beginner",tfP:"Free",tfD:"Taste the way. Introductory lessons at no cost.",tmN:"Intermediate",tmD:"The full monthly lessons and the live session.",taN:"Advanced",taD:"Everything, plus deeper guidance for dedicated students.",join:"Join",per_mo:"/ mo",secure:"Payments are processed securely by Stripe",intlT:"Made for students around the world",intlB:"Available in ten languages. Study authentic Japanese culture from anywhere.",finalT:"Begin your way today",footerRole:"O-Getsu Ryū International (non-profit)",hk:"Heritage",ht:"A tradition carried forward",hb:"O-Getsu Ryū carries the Japanese disciplines of the sword, calligraphy and meditation into the present. As the non-profit O-Getsu Ryū International, it shares this art and spirit with the world.",sek:"Your teacher",set2:"Learn directly from a Japanese master",vok:"Voices",vot:"From students around the world"},
+ja:{nav_learn:"学ぶ内容",nav_incl:"毎月の内容",nav_mem:"入会",hero_kicker:"正統なる日本の伝統",tagline:"剣・書・禅——日本の生きた技をあなたの手に。",herosub:"本物の日本の伝統を、世界のどこからでもオンラインで学ぶ。",cta_free:"無料ではじめる",cta_see:"入会について見る",s1k:"正統の流派",s1t:"本物の日本の剣の伝統を、認定された流派から",s1b:"桜月流（O-Getsu Ryū）は、剣・書・瞑想という日本の技を受け継いでいます。その一歩一歩を、どこにいても学べます。",pt:"学ぶ内容",p1t:"剣",p1d:"日本刀の型・斬り・下緒の結び。ゆっくり、ていねいに。",p2t:"書",p2d:"日本の書道——一筆に宿る呼吸と線。",p3t:"禅",p3d:"刀を手にする前に心を鎮める瞑想。",it:"毎月の内容",i1:"毎月あたらしい稽古を2本",i2:"月に一度のオンライン・ライブ稽古",i3:"自分のペースで、動画でくり返し学べる",mt:"あなたの道をえらぶ",ms:"月額制。いつでも解約できます。決済はStripeで安全に。",tfN:"初級",tfP:"無料",tfD:"まずは道の入口へ。入門の稽古を無料で。",tmN:"中級",tmD:"毎月の本編と、ライブ稽古のすべて。",taN:"上級",taD:"すべての内容に、より深い指導を。",join:"入会する",per_mo:"/ 月",secure:"決済はStripeで安全に処理されます",intlT:"世界中の学び手のために",intlB:"10の言語に対応。本物の日本文化を、どこからでも。",finalT:"今日、あなたの道をはじめる",footerRole:"特定非営利活動法人 桜月流インターナショナル",hk:"由緒",ht:"受け継がれてきた道",hb:"桜月流美剱道は、失われゆく日本のツルギの精神を今に甦らせ、そこに芸術性を加えて進化させる——日本で唯一の剱舞（けんぶ）の流派です。剣・書・瞑想を通じて心身を調え、特定非営利活動法人 桜月流インターナショナルとして、その技と精神を世界へ届けています。",sek:"師範",set2:"日本の師範から直接",vok:"受講者の声",vot:"世界の学び手たちから",se_role:"桜月流美剱道 師範",se_bio:"日本で唯一の剱舞（けんぶ）の流派・桜月流美剱道を率いる師範。失われゆく日本のツルギの精神に芸術性を加え、〈SAMURAI ARTS〉として国内外へ伝えています。オランダをはじめ欧州各地でセミナーを重ねてきました。",gcap:"オランダ・欧州をはじめ、世界で重ねてきた稽古"},
+en:{nav_learn:"Lessons",nav_incl:"Monthly",nav_mem:"Membership",hero_kicker:"Authentic Japanese Tradition",tagline:"The living art of the Japanese sword, brush, and breath.",herosub:"Learn an authentic Japanese tradition online — from anywhere in the world.",cta_free:"Start free",cta_see:"See membership",s1k:"A genuine lineage",s1t:"An authentic Japanese sword tradition, taught by a recognized school",s1b:"O-Getsu Ryū preserves the Japanese arts of the sword, calligraphy, and meditation. Now you can study them, step by step, wherever you are.",pt:"What you will learn",p1t:"The Sword",p1d:"Forms, cuts, and sword-cord knots — taught slowly and clearly.",p2t:"The Brush",p2d:"Japanese calligraphy: the breath and the line.",p3t:"The Breath",p3d:"Meditation to quiet the mind before the blade.",it:"What's included every month",i1:"Two new lessons every month",i2:"One live online session each month",i3:"Learn at your own pace, with video you can revisit",mt:"Choose your path",ms:"Monthly membership. Cancel anytime. Secure payment by Stripe.",tfN:"Beginner",tfP:"Free",tfD:"Taste the way. Introductory lessons at no cost.",tmN:"Intermediate",tmD:"The full monthly lessons and the live session.",taN:"Advanced",taD:"Everything, plus deeper guidance for dedicated students.",join:"Join",per_mo:"/ mo",secure:"Payments are processed securely by Stripe",intlT:"Made for students around the world",intlB:"Available in ten languages. Study authentic Japanese culture from anywhere.",finalT:"Begin your way today",footerRole:"O-Getsu Ryū International (non-profit)",hk:"Heritage",ht:"A tradition carried forward",hb:"O-Getsu Ryū Bikendō revives the fading spirit of the Japanese sword and gives it new artistic life — the only school of kenbu (sword dance) of its kind in Japan. Through the sword, the brush and meditation it tempers body and mind, and as the non-profit O-Getsu Ryū International it carries this art and spirit to the world.",sek:"Your teacher",set2:"Learn directly from a Japanese master",vok:"Voices",vot:"From students around the world",se_role:"Master Instructor, O-Getsu Ryū Bikendō",se_bio:"Master instructor of O-Getsu Ryū Bikendō — the only school of kenbu (sword dance) of its kind in Japan. He revives the fading spirit of the Japanese sword and gives it new artistic life as “Samurai Arts”, and has led seminars across the Netherlands and Europe.",gcap:"Seminars held across the Netherlands, Europe and beyond"},
 de:{nav_learn:"Lektionen",nav_incl:"Monatlich",nav_mem:"Mitgliedschaft",hero_kicker:"Authentische japanische Tradition",tagline:"Die lebendige Kunst von japanischem Schwert, Pinsel und Atem.",herosub:"Lernen Sie eine authentische japanische Tradition online – von überall auf der Welt.",cta_free:"Kostenlos starten",cta_see:"Mitgliedschaft ansehen",s1k:"Eine echte Überlieferung",s1t:"Eine authentische japanische Schwerttradition, gelehrt von einer anerkannten Schule",s1b:"O-Getsu Ryū bewahrt die japanischen Künste des Schwerts, der Kalligrafie und der Meditation. Jetzt können Sie sie Schritt für Schritt lernen, wo immer Sie sind.",pt:"Was Sie lernen",p1t:"Das Schwert",p1d:"Formen, Schnitte und Schwertschnur-Knoten – langsam und klar vermittelt.",p2t:"Der Pinsel",p2d:"Japanische Kalligrafie: der Atem und die Linie.",p3t:"Der Atem",p3d:"Meditation, die den Geist vor der Klinge zur Ruhe bringt.",it:"Jeden Monat enthalten",i1:"Zwei neue Lektionen jeden Monat",i2:"Eine Live-Online-Sitzung pro Monat",i3:"Lernen Sie in Ihrem Tempo, mit Videos zum Wiederholen",mt:"Wählen Sie Ihren Weg",ms:"Monatliche Mitgliedschaft. Jederzeit kündbar. Sichere Zahlung über Stripe.",tfN:"Anfänger",tfP:"Kostenlos",tfD:"Kosten Sie den Weg. Einführende Lektionen gratis.",tmN:"Mittelstufe",tmD:"Die vollständigen Monatslektionen und die Live-Sitzung.",taN:"Fortgeschritten",taD:"Alles, plus tiefere Anleitung für engagierte Schüler.",join:"Beitreten",per_mo:"/ Mon.",secure:"Zahlungen werden sicher über Stripe abgewickelt",intlT:"Für Schüler auf der ganzen Welt",intlB:"In zehn Sprachen verfügbar. Studieren Sie authentische japanische Kultur von überall.",finalT:"Beginnen Sie heute Ihren Weg",footerRole:"O-Getsu Ryū International (gemeinnützig)"},
 nl:{nav_learn:"Lessen",nav_incl:"Maandelijks",nav_mem:"Lidmaatschap",hero_kicker:"Authentieke Japanse traditie",tagline:"De levende kunst van het Japanse zwaard, penseel en de adem.",herosub:"Leer een authentieke Japanse traditie online – waar u ook bent.",cta_free:"Gratis beginnen",cta_see:"Lidmaatschap bekijken",s1k:"Een echte overlevering",s1t:"Een authentieke Japanse zwaardtraditie, onderwezen door een erkende school",s1b:"O-Getsu Ryū bewaart de Japanse kunsten van het zwaard, de kalligrafie en de meditatie. Nu kunt u ze stap voor stap leren, waar u ook bent.",pt:"Wat u leert",p1t:"Het Zwaard",p1d:"Vormen, sneden en zwaardkoord-knopen – rustig en duidelijk uitgelegd.",p2t:"Het Penseel",p2d:"Japanse kalligrafie: de adem en de lijn.",p3t:"De Adem",p3d:"Meditatie die de geest tot rust brengt vóór het zwaard.",it:"Elke maand inbegrepen",i1:"Twee nieuwe lessen per maand",i2:"Eén live online sessie per maand",i3:"Leer in uw eigen tempo, met video's die u kunt herhalen",mt:"Kies uw pad",ms:"Maandelijks lidmaatschap. Altijd opzegbaar. Veilig betalen via Stripe.",tfN:"Beginner",tfP:"Gratis",tfD:"Proef de weg. Inleidende lessen kosteloos.",tmN:"Gevorderd",tmD:"De volledige maandlessen en de live sessie.",taN:"Expert",taD:"Alles, plus diepere begeleiding voor toegewijde leerlingen.",join:"Lid worden",per_mo:"/ mnd",secure:"Betalingen worden veilig verwerkt via Stripe",intlT:"Gemaakt voor leerlingen over de hele wereld",intlB:"Beschikbaar in tien talen. Studeer authentieke Japanse cultuur, waar u ook bent.",finalT:"Begin vandaag uw weg",footerRole:"O-Getsu Ryū International (non-profit)"},
 zh:{nav_learn:"课程",nav_incl:"每月内容",nav_mem:"会员",hero_kicker:"正统的日本传统",tagline:"剑、书、禅——鲜活的日本之道，交予你手。",herosub:"在世界任何角落，在线研习正统的日本传统。",cta_free:"免费开始",cta_see:"了解会员",s1k:"正统传承",s1t:"正统的日本剑道传统，由受认可的流派传授",s1b:"樱月流（O-Getsu Ryū）传承着剑术、书法与冥想的日本技艺。如今，无论你身在何处，都能一步步研习。",pt:"你将学到",p1t:"剑",p1d:"日本刀的型、斩击与下绪绳结——缓慢而清晰地传授。",p2t:"书",p2d:"日本书法：一笔之间的呼吸与线条。",p3t:"禅",p3d:"执刀之前，让心沉静的冥想。",it:"每月包含",i1:"每月两节全新课程",i2:"每月一次在线直播研习",i3:"以自己的节奏学习，视频可反复观看",mt:"选择你的道路",ms:"按月订阅，随时可取消。由 Stripe 安全支付。",tfN:"初级",tfP:"免费",tfD:"先尝此道。入门课程，免费体验。",tmN:"中级",tmD:"完整的每月课程与直播研习。",taN:"高级",taD:"全部内容，并为志诚者提供更深入的指导。",join:"加入",per_mo:"/ 月",secure:"支付由 Stripe 安全处理",intlT:"为世界各地的学习者而设",intlB:"支持十种语言。随时随地研习正统日本文化。",finalT:"今天，踏上你的道路",footerRole:"特定非营利活动法人 樱月流国际"},
