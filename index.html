@@ -287,6 +287,31 @@ h1,h2,h3{font-weight:800;letter-spacing:.02em}
 
 /* goal section: 奉納の実写を背景に */
 .goal-sec{background:linear-gradient(rgba(10,10,14,.68),rgba(10,10,14,.84)),url('images/goal-bg.jpg') center/cover no-repeat!important}
+
+/* 暗背景セクションの見出しを読める色に（旧: var(--text)で黒くつぶれていた） */
+.heritage h2,.goal-sec h2,.dark h2{color:var(--gold-lt)!important}
+.heritage .lead,.goal-sec .lead{color:rgba(246,241,230,.92)!important}
+
+/* ===== スマホ最適化（文字被り・暗さ対策） ===== */
+@media(max-width:600px){
+  /* ヒーロー: 上はヘッダー、下は固定バーに被らないよう余白確保 */
+  .hero{min-height:auto}
+  .hero-inner{padding:118px 20px 150px}
+  .hero h1{font-size:clamp(2.6rem,15vw,3.6rem);letter-spacing:.12em}
+  .hero .tagline{font-size:1.18rem;line-height:1.5}
+  .hero .herosub{font-size:.9rem}
+  .hero .methods{font-size:.82rem;line-height:1.7}
+  .online-tag{font-size:.72rem;max-width:84%;margin-left:auto;margin-right:auto}
+  /* バッジはタグに被るのでスマホでは非表示（本文とタグがONLINEを明示） */
+  .hero-badge{display:none!important}
+  /* 固定バーがコンテンツ末尾に被らないよう余白 */
+  body{padding-bottom:70px}
+  .cta-row{flex-direction:column;gap:12px}
+  .cta-row .btn{width:100%;justify-content:center}
+}
+/* 固定CTAバー: ヒーロー表示中は隠し、スクロール後に出す（二重表示・被り防止） */
+.sticky-cta{opacity:0;transform:translateY(100%);transition:opacity .3s ease,transform .3s ease;pointer-events:none}
+.sticky-cta.show{opacity:1;transform:translateY(0);pointer-events:auto}
 </style>
 </head>
 <body>
@@ -571,6 +596,10 @@ for(let i=0;i<16;i++){const p=document.createElement('span');p.className='petal'
 // reveal on scroll
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in');}),{threshold:.14});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+// 固定CTAバー: ヒーローが見えている間は隠す（二重表示・文字被り防止）
+const sticky=document.querySelector('.sticky-cta');
+if(sticky&&hero){new IntersectionObserver(es=>es.forEach(e=>{sticky.classList.toggle('show',!e.isIntersecting);}),{threshold:.12}).observe(hero);}
 </script>
 </body>
 </html>
