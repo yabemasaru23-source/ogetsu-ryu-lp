@@ -380,23 +380,30 @@ h1,h2,h3{font-weight:800;letter-spacing:.02em}
   radial-gradient(circle at 64% 26%,rgba(201,112,144,.16) 0 3px,transparent 4.2px),
   radial-gradient(circle at 86% 62%,rgba(201,112,144,.20) 0 2.5px,transparent 3.6px),
   radial-gradient(circle at 36% 80%,rgba(201,112,144,.14) 0 3px,transparent 4.2px);
-  background-size:190px 230px;animation:umeFall 22s linear infinite}
+  background-size:190px 230px;animation:umeFall 13s linear infinite}
 @keyframes umeFall{to{background-position:0 230px,0 230px,0 230px,0 230px}}
 /* 竹：伸びる節 */
 .take{background:linear-gradient(180deg,#ffffff,#f4faf2)}
 .take .tpat{background-image:
   repeating-linear-gradient(90deg,transparent 0 30px,rgba(86,132,78,.16) 30px 33px,transparent 33px 63px),
   repeating-linear-gradient(0deg,transparent 0 74px,rgba(86,132,78,.13) 74px 77px,transparent 77px 150px);
-  background-size:63px 150px,63px 150px;animation:takeGrow 26s linear infinite}
+  background-size:63px 150px,63px 150px;animation:takeGrow 9s linear infinite}
 @keyframes takeGrow{to{background-position:0 -150px,0 -150px}}
 /* 松：青海波の金 */
 .matsu{background:linear-gradient(180deg,#fffdf7,#fbf3e1)}
 .matsu .tpat{background-image:
   repeating-linear-gradient(45deg,transparent 0 11px,rgba(197,158,88,.20) 11px 13px,transparent 13px 24px),
   repeating-linear-gradient(-45deg,transparent 0 11px,rgba(197,158,88,.15) 11px 13px,transparent 13px 24px);
-  background-size:48px 48px,48px 48px;animation:matsuDrift 24s linear infinite}
+  background-size:48px 48px,48px 48px;animation:matsuDrift 11s linear infinite}
 @keyframes matsuDrift{to{background-position:48px 0,-48px 0}}
-@media(prefers-reduced-motion:reduce){.ume .tpat,.take .tpat,.matsu .tpat{animation:none}}
+
+/* 舞い散る粒子（ヒーローの花びらと同系の動き） */
+.tpetal{position:absolute;top:-14%;z-index:0;pointer-events:none;opacity:0;animation:tfall linear infinite}
+@keyframes tfall{0%{transform:translateY(-14%) translateX(0) rotate(0);opacity:0}10%{opacity:.9}90%{opacity:.5}100%{transform:translateY(600px) translateX(30px) rotate(400deg);opacity:0}}
+.ume .tpetal{width:13px;height:13px;border-radius:13px 1px 13px 1px;background:linear-gradient(135deg,#f3c2d4,#d2748f)}
+.take .tpetal{width:9px;height:17px;border-radius:2px 14px 2px 14px;background:linear-gradient(135deg,#bfe0a4,#6b9d55)}
+.matsu .tpetal{width:7px;height:7px;border-radius:50%;background:radial-gradient(circle,#f8ecc8,#d9b877);box-shadow:0 0 7px rgba(214,183,122,.75)}
+@media(prefers-reduced-motion:reduce){.ume .tpat,.take .tpat,.matsu .tpat{animation:none}.tpetal{display:none}}
 
 /* ===== 写真の帯（下部にもビジュアルを） ===== */
 .photo-band{position:relative;height:clamp(220px,38vh,380px);background-size:cover;background-repeat:no-repeat}
@@ -808,6 +815,16 @@ for(let i=0;i<16;i++){const p=document.createElement('span');p.className='petal'
   p.style.left=Math.random()*100+'%';const s=8+Math.random()*12;p.style.width=s+'px';p.style.height=s+'px';
   p.style.animationDuration=(9+Math.random()*9)+'s';p.style.animationDelay=(-Math.random()*12)+'s';
   p.style.opacity=.4+Math.random()*.5;hero.appendChild(p);}
+
+// 松竹梅カードの舞い散る粒子
+document.querySelectorAll('.tier .tpat').forEach(pat=>{
+  const n=9;
+  for(let i=0;i<n;i++){const q=document.createElement('span');q.className='tpetal';
+    q.style.left=Math.random()*100+'%';
+    q.style.animationDuration=(6+Math.random()*6)+'s';
+    q.style.animationDelay=(-Math.random()*9)+'s';
+    pat.appendChild(q);}
+});
 
 // reveal on scroll
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in');}),{threshold:.14});
